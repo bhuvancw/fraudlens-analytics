@@ -4,7 +4,7 @@ GO
 
 SELECT l.location_id,
        l.city,
-       ISNULL(l.state_code, ISNULL(l.country, '')) AS state_key,
+       COALESCE(CAST(l.state_code AS VARCHAR(50)), l.country, '') AS state_key,
        ISNULL(l.zip_code, '') AS zip_key
 INTO #locmap
 FROM core.location l;
